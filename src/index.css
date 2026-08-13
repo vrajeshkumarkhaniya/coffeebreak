@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+  --color-coffee-dark: #130907;
+  --color-coffee-espresso: #1c0f0d;
+  --color-coffee-medium: #2a1b18;
+  --color-coffee-cream: #f7f4ef;
+  --color-coffee-beige: #e5dfd5;
+  --color-coffee-gold: #c8a27b;
+  --color-coffee-caramel: #b5835a;
+}
+
+/* Custom CSS settings */
+@layer base {
+  body {
+    background-color: #130907;
+    color: #f7f4ef;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.125rem; /* Comfortable readable body text on desktop */
+    line-height: 1.8;
+    overflow-x: hidden;
+    /* Luxury background with faint gold grid and ambient radial light */
+    background-image: 
+      radial-gradient(circle at 15% 15%, rgba(200, 162, 123, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(181, 131, 90, 0.03) 0%, transparent 45%),
+      linear-gradient(rgba(200, 162, 123, 0.008) 1px, transparent 1px), 
+      linear-gradient(90deg, rgba(200, 162, 123, 0.008) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #130907;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a1b18;
+  border-radius: 5px;
+  border: 2.5px solid #130907;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8a27b;
+}
+
+/* Custom utility animations */
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-element-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.floating-element-fast {
+  animation: float-fast 4.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(16px) rotate(-6deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-fast {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Premium Card & Elevation Shadows */
+.premium-card-gradient {
+  background: linear-gradient(135deg, rgba(42, 27, 24, 0.6) 0%, rgba(28, 15, 13, 0.8) 100%);
+  border: 1px solid rgba(200, 162, 123, 0.12);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.premium-card-gradient:hover {
+  border-color: rgba(200, 162, 123, 0.4);
+  box-shadow: 
+    0 20px 45px -10px rgba(0, 0, 0, 0.85),
+    0 0 25px 0px rgba(200, 162, 123, 0.08);
+}
