@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, CheckCircle } from 'lucide-react';
+import { contactService } from '../services/contactService';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,9 +28,14 @@ export default function ContactCTA() {
     );
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
+    try {
+      await contactService.subscribeNewsletter(email);
+    } catch (err) {
+      // Ignore
+    }
     setSubmitted(true);
     setTimeout(() => {
       setEmail('');
